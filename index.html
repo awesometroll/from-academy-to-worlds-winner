@@ -2262,12 +2262,12 @@ function header(){
 }
 function menu(){
  const groups=[
-  {label:'MY CAREER',items:[['home','⌂','커리어 홈'],['profile','◉','선수 프로필'],['training','↗','훈련 센터']]},
-  {label:'COMPETITION',items:[['calendar','▦','시즌 일정'],['events','♜','대회 기록'],['roster','♧','팀 로스터']]},
-  {label:'PRO CAREER',items:[['transfer','⇄','이적 & 계약'],['records','▤','커리어 아카이브'],['news','▣','리그 뉴스']]},
-  {label:'LIFESTYLE',items:[['shop','＋','장비 스토어'],['loadout','◇','내 장비'],['settings','⚙','환경 설정']]}
+  {label:'MY CAREER',items:[['home','커리어 홈'],['profile','선수 프로필'],['training','훈련 센터']]},
+  {label:'COMPETITION',items:[['calendar','시즌 일정'],['events','대회 기록'],['roster','팀 로스터']]},
+  {label:'PRO CAREER',items:[['transfer','이적 & 계약'],['records','커리어 아카이브'],['news','리그 뉴스']]},
+  {label:'LIFESTYLE',items:[['shop','장비 스토어'],['loadout','내 장비'],['settings','환경 설정']]}
  ];
- return '<aside class="career-nav">'+groups.map(g=>'<div class="career-nav-group"><div class="career-nav-label">'+g.label+'</div>'+g.items.map(([k,ic,label])=>'<button class="'+(tab===k?'active':'')+'" onclick="setTab(\''+k+'\')"><span class="nav-icon">'+ic+'</span><span>'+label+'</span></button>').join('')+'</div>').join('')+'<div class="career-nav-footer">YOUR STORY, YOUR LEGACY<br>한 명의 선수로 시작하는 커리어</div></aside>';
+ return '<aside class="career-nav">'+groups.map(g=>'<div class="career-nav-group"><div class="career-nav-label">'+g.label+'</div>'+g.items.map(([k,label])=>'<button class="'+(tab===k?'active':'')+'" onclick="setTab('+JSON.stringify(k)+')"><span>'+label+'</span></button>').join('')+'</div>').join('')+'<div class="career-nav-footer">YOUR STORY, YOUR LEGACY<br>한 명의 선수로 시작하는 커리어</div></aside>';
 }
 function home(){
  const p=me(),t=teamOf(p),eff=effective(p),games=Number(s.seasonStats?.games||0),wins=Number(s.seasonStats?.wins||0);
