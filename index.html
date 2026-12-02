@@ -2267,7 +2267,7 @@ function menu(){
   {label:'PRO CAREER',items:[['transfer','이적 & 계약'],['records','커리어 아카이브'],['news','리그 뉴스']]},
   {label:'LIFESTYLE',items:[['shop','장비 스토어'],['loadout','내 장비'],['settings','환경 설정']]}
  ];
- return '<aside class="career-nav">'+groups.map(g=>'<div class="career-nav-group"><div class="career-nav-label">'+g.label+'</div>'+g.items.map(([k,label])=>'<button class="'+(tab===k?'active':'')+'" onclick="setTab('+JSON.stringify(k)+')"><span>'+label+'</span></button>').join('')+'</div>').join('')+'<div class="career-nav-footer">YOUR STORY, YOUR LEGACY<br>한 명의 선수로 시작하는 커리어</div></aside>';
+ return '<aside class="career-nav">'+groups.map(g=>'<div class="career-nav-group"><div class="career-nav-label">'+g.label+'</div>'+g.items.map(([k,label])=>'<button class="'+(tab===k?'active':'')+'" onclick="setTab(&quot;'+k+'&quot;)"><span>'+label+'</span></button>').join('')+'</div>').join('')+'<div class="career-nav-footer">YOUR STORY, YOUR LEGACY<br>한 명의 선수로 시작하는 커리어</div></aside>';
 }
 function home(){
  const p=me(),t=teamOf(p),eff=effective(p),games=Number(s.seasonStats?.games||0),wins=Number(s.seasonStats?.wins||0);
